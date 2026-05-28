@@ -1,0 +1,48 @@
+<view class="page">
+
+  <!-- 搜索框卡片 -->
+  <view class="card">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜股票代码或名称"
+             bindinput="onInput" bindconfirm="onSearch" value="{{keyword}}" />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="onClear">✕</text>
+    </view>
+  </view>
+
+  <!-- 搜索结果卡片 -->
+  <view wx:if="{{searchResults.length > 0}}" class="card result-card">
+    <view class="result-item" wx:for="{{searchResults}}" wx:key="code" data-index="{{index}}">
+      <view class="result-left">
+        <text class="result-name">{{item.name}}</text>
+        <text class="result-code">{{item.code}}</text>
+      </view>
+      <view class="result-action">
+        <button class="btn-follow {{item.followed ? 'added' : ''}}" 
+                bindtap="onFollow" data-code="{{item.code}}" data-name="{{item.name}}" data-index="{{index}}">
+          {{item.followed ? '已添加' : '+ 关注'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打新日历卡片 -->
+  <view wx:elif="{{!keyword}}" class="card">
+    <view class="cal-title">未来7天 · 打新日历</view>
+    <view class="loading" wx:if="{{ipoLoading}}"><loading /></view>
+    <view wx:for="{{calendar}}" wx:key="date" class="cal-row {{item.isToday ? 'cal-today' : ''}}">
+      <view class="cal-left">
+        <text class="cal-date">{{item.displayDate}}</text>
+        <text class="cal-wday">{{item.weekday}}</text>
+      </view>
+      <view class="cal-right">
+        <view wx:for="{{item.items}}" wx:key="code" wx:for-item="ipo" class="cal-item">
+          <text class="cal-type">{{ipo.type === 'bond' ? '债' : '股'}}</text>
+          <text class="cal-name">{{ipo.name}}</text>
+        </view>
+        <text wx:if="{{item.count === 0 && !item.isWeekend}}" class="cal-none">暂无安排</text>
+      </view>
+    </view>
+  </view>
+
+</view>

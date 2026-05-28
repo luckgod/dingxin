@@ -1,0 +1,66 @@
+<view class="page">
+
+  <view class="page-header">
+    <text class="page-title">自选</text>
+    <text class="page-count" wx:if="{{watchlist.length > 0}}">{{watchlist.length}} 只</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{watchlist.length === 0 && !loading}}">
+    <text style="font-size:32px">📋</text>
+    <text>还没有添加自选股</text>
+    <button class="btn-primary" style="margin-top:16px" bindtap="goSearch">去添加</button>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}"><loading /></view>
+
+  <view class="stock-list">
+    <view class="stock-card" wx:for="{{watchlist}}" wx:key="id" bindtap="onTapStock" data-id="{{item.id}}">
+      <view class="card-top">
+        <view class="stock-info">
+          <text class="stock-name">{{item.stock_name}}</text>
+          <text class="stock-code">{{item.stock_code}}</text>
+        </view>
+        <view class="price-info {{item.priceClass}}">
+          <text class="current-price">{{item.priceDisplay}}</text>
+          <text class="change-percent">{{item.changeDisplay}}</text>
+        </view>
+      </view>
+
+      <view class="card-bottom" wx:if="{{item.target_price}}">
+        <view class="target-bar">
+          <text class="target-label">目标 {{item.target_price}}</text>
+          <text wx:if="{{item.targetLabel}}" class="target-status {{item.targetClass}}">{{item.targetLabel}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="goSearch" wx:if="{{!editing}}">+</view>
+
+  <!-- 自定义目标价弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal"></view>
+  <view class="modal-box" wx:if="{{showModal}}">
+    <text class="modal-title">设目标价</text>
+    <text class="modal-sub">{{modalStockName}}</text>
+    <input class="modal-input" type="digit" focus="{{modalFocus}}" placeholder="{{modalPlaceholder}}" bindinput="onModalInput" value="{{modalValue}}" />
+    <view class="modal-actions">
+      <text class="modal-cancel" bindtap="closeModal">取消</text>
+      <text class="modal-confirm {{modalValue ? 'active' : ''}}" bindtap="confirmModal">确定</text>
+    </view>
+  </view>
+  <!-- 升级弹窗 -->
+  <view class="modal-mask" wx:if="{{showUpgrade}}" bindtap="closeUpgrade"></view>
+  <view class="modal-box" wx:if="{{showUpgrade}}">
+    <text class="modal-title">📈 升级专业版</text>
+    <text class="modal-desc">免费版最多10只自选股</text>
+    <view style="margin:8px 0;font-size:13px;color:#666;line-height:1.8">
+      <text>✅ 50只自选股 · 实时推送 · 新股提醒</text>
+    </view>
+    <view wx:if="{{devWechat}}" class="modal-wechat" bindtap="copyWechat">联系开发者: {{devWechat}}</view>
+    <view style="display:flex;gap:8px;margin-top:12px">
+      <text class="modal-cancel" style="flex:1;text-align:center" bindtap="closeUpgrade">稍后再说</text>
+      <text class="modal-confirm active" style="flex:2;text-align:center" bindtap="goUpgrade">查看套餐</text>
+    </view>
+  </view>
+
+</view>

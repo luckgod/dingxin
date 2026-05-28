@@ -1,0 +1,39 @@
+page { background-color: #F5F6F9; }
+
+.card { background: #fff; border-radius: 12px; margin: 12px; padding: 16px; }
+
+/* 用户卡片 */
+.user-card { display: flex; align-items: center; }
+.user-avatar { font-size: 28px; width: 44px; height: 44px; background: #F0F3F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; }
+.user-info { flex: 1; }
+.user-name { font-size: 16px; font-weight: 600; color: #333; display: block; }
+.user-desc { font-size: 12px; color: #999; margin-top: 2px; display: block; }
+
+/* 分段标题 */
+.section-title { font-size: 12px; font-weight: 600; color: #666; margin-bottom: 8px; letter-spacing: 0.3px; }
+
+/* 设置项 */
+.setting-item {
+  display: flex; align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #EEE;
+}
+.setting-item:last-child { border-bottom: none; }
+.setting-left { flex: 1; min-width: 0; }
+.setting-label { font-size: 14px; font-weight: 500; color: #333; display: block; }
+.setting-desc { font-size: 11px; color: #999; margin-top: 2px; display: block; }
+.setting-action { font-size: 13px; color: #1A73E8; }
+
+/* 关于项 */
+.about-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0;
+  font-size: 14px; color: #333;
+  border-bottom: 1px solid #EEE;
+}
+.about-item:last-child { border-bottom: none; }
+.about-value { color: #999; font-size: 12px; }
+.about-arrow { color: #CCC; font-size: 16px; }
+
+/* 免责 */
+.disclaimer { text-align: center; color: #999; font-size: 11px; padding: 20px; }

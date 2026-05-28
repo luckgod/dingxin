@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">选择套餐</text>
+  </view>
+
+  <!-- 当前套餐 -->
+  <view class="current-plan" wx:if="{{currentPlan}}">
+    <text class="plan-label">当前套餐</text>
+    <text class="plan-value">{{currentPlan.plan_name}}</text>
+    <text wx:if="{{currentPlan.expiry}}" class="plan-expiry">到期: {{currentPlan.expiry.slice(0,10)}}</text>
+  </view>
+
+  <!-- 免费版 -->
+  <view class="plan-card {{selectedPlan === 'free' ? 'selected' : ''}}" bindtap="selectPlan" data-plan="free">
+    <view class="plan-header">
+      <text class="plan-name">免费版</text>
+      <text class="plan-price">¥0</text>
+    </view>
+    <view class="plan-features">
+      <text wx:for="{{plans.free.features}}" wx:key="*this">✅ {{item}}</text>
+    </view>
+  </view>
+
+  <!-- 专业版 -->
+  <view class="plan-card highlight {{selectedPlan === 'pro' ? 'selected' : ''}}" bindtap="selectPlan" data-plan="pro" wx:if="{{plans.pro}}">
+    <view class="plan-badge">🔥 推荐</view>
+    <view class="plan-header">
+      <text class="plan-name">专业版</text>
+      <text class="plan-price">¥{{plans.pro.price_monthly}}<text class="plan-unit">/月</text></text>
+    </view>
+    <view class="plan-subprice">季付 ¥{{plans.pro.quarterly}} · 年付 ¥{{plans.pro.yearly}}</view>
+    <view class="plan-features">
+      <text wx:for="{{plans.pro.features}}" wx:key="*this">✅ {{item}}</text>
+    </view>
+  </view>
+
+  <!-- VIP -->
+  <view class="plan-card {{selectedPlan === 'vip' ? 'selected' : ''}}" bindtap="selectPlan" data-plan="vip" wx:if="{{plans.vip}}">
+    <view class="plan-header">
+      <text class="plan-name">VIP版</text>
+      <text class="plan-price">¥{{plans.vip.price_monthly}}<text class="plan-unit">/月</text></text>
+    </view>
+    <view class="plan-subprice">季付 ¥{{plans.vip.quarterly}} · 年付 ¥{{plans.vip.yearly}}</view>
+    <view class="plan-features">
+      <text wx:for="{{plans.vip.features}}" wx:key="*this">✅ {{item}}</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button class="btn-primary btn-lg" bindtap="contactDev">📱 联系开发者开通</button>
+    <text class="bottom-tip">添加微信后发送"升级"即可</text>
+  </view>
+</view>

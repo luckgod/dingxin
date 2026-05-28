@@ -1,0 +1,13 @@
+/* 全局样式 */
+page {
+  background-color: #F5F6F9;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn-primary { background: #1A73E8; color: #fff; border-radius: 8px; padding: 10px 24px; font-size: 14px; border: none; }
+.loading { display: flex; justify-content: center; padding: 60px 0; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 80px 32px; color: #999; }
+.empty-state text { font-size: 14px; margin-top: 12px; }

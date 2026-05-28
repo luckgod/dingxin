@@ -1,0 +1,67 @@
+<view class="page">
+
+  <view class="card user-card">
+    <view class="user-avatar">👤</view>
+    <view class="user-info">
+      <text class="user-name">盯盘打新助手</text>
+      <text class="user-desc">自选 {{watchlistCount}} / 10 只</text>
+    </view>
+  </view>
+
+  <!-- 推送设置 -->
+  <view class="card">
+    <view class="section-title">推送设置</view>
+    <view class="setting-item">
+      <view class="setting-left">
+        <text class="setting-label">每日自动简报</text>
+        <text class="setting-desc">{{settings.push_time || '08:30'}} 推送行情+打新</text>
+      </view>
+      <switch checked="{{settings.push_enabled}}" color="#1A73E8" bindchange="togglePush" data-key="push_enabled" />
+    </view>
+    <view class="setting-item">
+      <view class="setting-left">
+        <text class="setting-label">推送时间</text>
+        <text class="setting-desc">{{settings.push_time || '08:30'}}</text>
+      </view>
+      <picker mode="time" value="{{settings.push_time || '08:30'}}" bindchange="onTimeChange">
+        <text class="setting-action">修改</text>
+      </picker>
+    </view>
+    <view class="setting-item">
+      <view class="setting-left">
+        <text class="setting-label">目标价到达提醒</text>
+        <text class="setting-desc">股价接近目标时通知</text>
+      </view>
+      <switch checked="{{settings.alert_push_enabled}}" color="#1A73E8" bindchange="togglePush" data-key="alert_push_enabled" />
+    </view>
+  </view>
+
+  <!-- 推广与支持 -->
+  <view class="card">
+    <view class="section-title">推广与支持</view>
+    <view class="setting-item" bindtap="onShare">
+      <view class="setting-left">
+        <text class="setting-label">邀请好友看盘</text>
+        <text class="setting-desc">分享给微信好友</text>
+      </view>
+      <text class="setting-action">分享</text>
+    </view>
+    <view class="setting-item" bindtap="copyWechat">
+      <view class="setting-left">
+        <text class="setting-label">联系开发者</text>
+        <text class="setting-desc">开通高级版 / 反馈问题</text>
+      </view>
+      <text class="setting-action">复制微信号</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card">
+    <view class="section-title">关于</view>
+    <view class="about-item"><text>版本</text><text class="about-value">v1.0.0</text></view>
+    <view class="about-item"><text>数据来源</text><text class="about-value">腾讯财经 · 新浪财经</text></view>
+  </view>
+
+  <view class="disclaimer">数据仅供参考，不构成投资建议</view>
+
+</view>

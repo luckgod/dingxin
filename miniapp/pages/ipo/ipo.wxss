@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════
+   打新日历 — Gemini 设计
+   ═══════════════════════════════════════════ */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40px;
+  background: var(--gray-50);
+}
+
+.header {
+  background: var(--white);
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  margin-bottom: var(--space-1);
+}
+
+.header-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.header-sub {
+  font-size: var(--text-sm);
+  color: var(--gray-400);
+  margin-top: var(--space-1);
+}
+
+/* 日期区块 */
+.day-section {
+  margin-bottom: var(--space-1);
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5) var(--space-2);
+}
+
+.day-header.today {
+  background: transparent;
+  position: relative;
+}
+
+.day-header.today::before {
+  content: '';
+  position: absolute;
+  left: var(--space-5);
+  top: 50%;
+  width: 3px;
+  height: 20px;
+  background: var(--blue-500);
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.day-header.today .day-date {
+  padding-left: var(--space-3);
+  color: var(--blue-500);
+}
+
+.day-header.weekend {
+  opacity: 0.4;
+}
+
+.day-date {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.day-weekday {
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+  margin-left: var(--space-2);
+}
+
+.day-badge {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--blue-500);
+  background: var(--blue-50);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+.day-empty {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--gray-300);
+}
+
+/* 空日子 */
+.empty-day {
+  padding: 10px 16px 14px;
+}
+
+.empty-day text {
+  font-size: 12px;
+  color: var(--gray-300);
+  text-align: center;
+  display: block;
+}
+
+/* 打新卡片 */
+.ipo-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.ipo-type-tag {
+  margin-right: var(--space-2);
+}
+
+.ipo-card-name {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.ipo-card-code {
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+}
+
+.ipo-card-detail {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  display: flex;
+  gap: var(--space-3);
+}
+
+.status-apply {
+  display: inline-block;
+  font-size: var(--text-xs);
+  color: var(--blue-500);
+  font-weight: 500;
+  background: var(--blue-50);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  margin-top: var(--space-2);
+}

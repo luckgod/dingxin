@@ -1,0 +1,48 @@
+<!-- 打新日历 — 未来7天 -->
+<view class="page">
+
+  <view class="header">
+    <view class="header-title">未来7天 · 打新日历</view>
+    <view class="header-sub">{{todayStr}} 起</view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}"><loading /></view>
+
+  <view wx:for="{{calendar}}" wx:key="date" class="day-section">
+
+    <!-- 日期行 -->
+    <view class="day-header {{item.isToday ? 'today' : ''}} {{item.isWeekend ? 'weekend' : ''}}">
+      <text class="day-date">{{item.displayDate}}</text>
+      <text class="day-weekday">{{item.weekday}}</text>
+      <text class="day-badge" wx:if="{{item.count > 0}}">{{item.count}} 只</text>
+      <text class="day-empty" wx:elif="{{!item.isWeekend}}">暂无</text>
+    </view>
+
+    <!-- 有数据时显示卡片 -->
+    <view class="card" wx:for="{{item.items}}" wx:key="code" wx:for-item="ipo">
+      <view class="ipo-header">
+        <view class="ipo-type-tag">
+          <text class="tag {{ipo.type === 'bond' ? 'tag-green' : 'tag-blue'}}">
+            {{ipo.type === 'bond' ? '可转债' : ipo.type === 'listing' ? '上市' : '新股'}}
+          </text>
+        </view>
+        <text class="ipo-card-name">{{ipo.name}}</text>
+        <text class="ipo-card-code">{{ipo.code}}</text>
+      </view>
+      <view class="ipo-card-detail">
+        <text wx:if="{{ipo.price}}">发行价 ¥{{ipo.price}}</text>
+        <text wx:if="{{ipo.rating}}">评级 {{ipo.rating}}</text>
+      </view>
+      <view wx:if="{{ipo.apply_date === todayStr && ipo.type !== 'listing'}}">
+        <text class="status-apply">今日申购</text>
+      </view>
+    </view>
+
+    <!-- 无数据时（周末不显示空态） -->
+    <view wx:if="{{item.count === 0 && !item.isWeekend && !loading}}" class="empty-day">
+      <text>暂无安排</text>
+    </view>
+
+  </view>
+
+</view>

@@ -1,0 +1,40 @@
+page { background-color: #F5F6F9; }
+.page-header { display: flex; align-items: baseline; gap: 8px; padding: 20px 16px 4px; }
+.page-title { font-size: 20px; font-weight: 700; color: #333; }
+.page-count { font-size: 12px; color: #999; }
+.stock-list { padding: 12px; }
+.stock-card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.stock-info { display: flex; flex-direction: column; }
+.stock-name { font-size: 16px; font-weight: 600; color: #333; }
+.stock-code { font-size: 12px; color: #999; margin-top: 4px; }
+.price-info { display: flex; flex-direction: column; align-items: flex-end; }
+.current-price { font-size: 18px; font-weight: bold; font-family: monospace; }
+.change-percent { font-size: 12px; margin-top: 4px; padding: 2px 6px; border-radius: 4px; color: #fff; background: #999; }
+.up .current-price { color: #F44336; }
+.up .change-percent { background: #F44336; }
+.down .current-price { color: #4CAF50; }
+.down .change-percent { background: #4CAF50; }
+.card-bottom { margin-top: 16px; background: #F8F9FA; border-radius: 6px; }
+.target-bar { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 12px; color: #666; }
+.target-status.over { color: #DA3633; }
+.target-status.under { color: #0A66C2; }
+.target-status.hit { color: #238636; }
+.fab { position: fixed; right: 20px; bottom: 80px; width: 48px; height: 48px; background: #1A73E8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 80px 32px; color: #999; }
+.empty-state text { font-size: 14px; margin-top: 12px; }
+.loading { display: flex; justify-content: center; padding: 60px 0; }
+
+/* 自定义弹窗 */
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 999; }
+.modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 80%; background: #fff; border-radius: 16px; padding: 24px; z-index: 1000; display: flex; flex-direction: column; align-items: center; }
+.modal-title { font-size: 18px; font-weight: 700; color: #1F2328; }
+.modal-sub { font-size: 13px; color: #9CA3AF; margin-top: 4px; }
+.modal-input { width: 100%; height: 48px; background: #F3F4F6; border-radius: 8px; border: none; font-size: 22px; font-weight: 700; text-align: center; margin-top: 20px; color: #1F2328; }
+.modal-input::placeholder { color: #D1D5DB; font-weight: 400; }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 24px; }
+.modal-cancel { font-size: 15px; color: #656D76; padding: 10px 0; }
+.modal-confirm { font-size: 15px; font-weight: 600; color: #9CA3AF; background: #F3F4F6; border-radius: 100px; padding: 10px 24px; }
+.modal-confirm.active { color: #fff; background: #0A66C2; }
+.modal-desc { font-size: 13px; color: #656D76; text-align: center; margin-top: 12px; line-height: 1.6; }
+.modal-wechat { font-size: 14px; font-weight: 600; color: #0A66C2; background: #F0F7FF; border-radius: 100px; padding: 10px 20px; margin-top: 16px; }

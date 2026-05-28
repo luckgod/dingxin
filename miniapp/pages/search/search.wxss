@@ -1,0 +1,85 @@
+page { background-color: #F5F6F9; }
+
+.card { background: #fff; border-radius: 12px; margin: 12px; padding: 16px; }
+
+/* ── 搜索框 ── */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #F3F4F6;
+  border-radius: 100px;
+  padding: 0 16px;
+  height: 40px;
+}
+.search-icon { font-size: 15px; margin-right: 8px; color: #9CA3AF; }
+.search-input { flex: 1; height: 100%; font-size: 14px; color: #1F2328; background: transparent; }
+.search-input::placeholder { color: #9CA3AF; }
+.search-clear { font-size: 14px; color: #9CA3AF; padding: 4px; }
+
+/* ── 搜索结果卡片 ── */
+.result-card { padding: 0; }
+
+.result-item {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid #F0F0F0;
+}
+.result-item:last-child { border-bottom: none; }
+
+.result-left { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; overflow: hidden; }
+.result-name { font-size: 15px; font-weight: 500; color: #1F2328; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.result-code { font-size: 12px; color: #9CA3AF; font-family: monospace; line-height: 1; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+
+/* 右侧操作区（固定宽度，防抖动） */
+.result-action {
+  width: 72px;
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.btn-follow {
+  height: 28px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  border: none;
+  padding: 0 14px;
+  line-height: 28px;
+  background: #F0F4F8;
+  color: #0A66C2;
+}
+.btn-follow:active { opacity: 0.7; }
+
+/* 已添加状态 */
+.btn-follow.added {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+/* ── 打新日历 ── */
+.cal-title { font-size: 15px; font-weight: 600; color: #1F2328; margin-bottom: 12px; }
+
+.cal-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+.cal-row:last-child { border-bottom: none; }
+.cal-today { background: #F0F7FF; margin: 0 -16px; padding: 10px 16px; }
+
+.cal-left { width: 44px; flex-shrink: 0; padding-top: 1px; }
+.cal-date { font-size: 14px; font-weight: 700; color: #1F2328; display: block; }
+.cal-today .cal-date { color: #1A73E8; }
+.cal-wday { font-size: 10px; color: #9CA3AF; margin-top: 2px; display: block; }
+
+.cal-right { flex: 1; padding-left: 12px; }
+.cal-item { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.cal-item:last-child { margin-bottom: 0; }
+.cal-type { font-size: 10px; color: #1A73E8; background: #E8F0FE; padding: 1px 6px; border-radius: 3px; font-weight: 500; }
+.cal-name { font-size: 13px; font-weight: 500; color: #1F2328; }
+.cal-none { font-size: 12px; color: #D1D5DB; display: block; padding: 2px 0; }
